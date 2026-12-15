@@ -31,25 +31,21 @@ nav a:first-child { border-radius:10px; transition:box-shadow .2s }
 nav a:first-child:hover { box-shadow:0 0 26px #72f3bc33 }
 figure { margin:0; min-width:0 }
 .screen {
-  position:relative;
-  aspect-ratio:1350/876;
-  background:#16191d url('room.webp') center/cover;
-  border-radius:16px;
-  box-shadow:0 24px 48px #0008;
-  overflow:hidden;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #112522 url('room.webp') center / cover;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 24px 48px #0008;
 }
-.screen::before {
-  content:'';
-  position:absolute;
-  inset:0;
-  background:radial-gradient(ellipse at center,#090c1000 45%,#080c1273 76%,#090c12bd);
-}
-/* Align the screenshot to the inner bezel of the cropped 1350 × 876 photo. */
+/* Inner bezel coordinates in the 1536 × 1024 living room image. */
 .screen img {
-  position:absolute;
-  left:13.33%; top:10.05%; width:73.04%;
-  aspect-ratio:16/9;
-  transform:rotate(.12deg);
+  position: absolute;
+  left: 18.36%;
+  top: 16.6%;
+  width: 63.28%;
+  height: 52.15%;
+  object-fit: contain;
 }
 .views { justify-content:center; gap:clamp(12px,2vw,32px); margin-top:16px }
 button { cursor:pointer; font:inherit; font-size:14px; background:none; border:0; border-bottom:2px solid transparent; color:#a7b1c0; padding:9px 4px }
