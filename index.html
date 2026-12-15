@@ -3,26 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#130c30">
+  <meta name="theme-color" content="#0b0816">
   <title>Gwen Maxine Stacy · 开源项目</title>
   <meta name="description" content="GwenMaxineStacy 的开源项目。查看 114514Player 电视版实机界面、使用指南与正式版下载。">
+  <link rel="icon" href="114514Player/tv/portrait.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
+  <div class="halftone" aria-hidden="true"></div>
   <header>
-    <strong>GMS</strong>
-    <a href="https://github.com/GwenMaxineStacy">GitHub ↗</a>
+    <div class="brand">
+      <strong>GMS</strong>
+      <span class="issue-tag">EARTH-65</span>
+    </div>
+    <a class="gh-link" href="https://github.com/GwenMaxineStacy">GitHub ↗</a>
   </header>
   <main>
-    <h1>Gwen <span>Maxine</span> Stacy</h1>
-    <section>
-      <h2>开源项目</h2>
+    <div class="hero">
+      <p class="eyebrow">EARTH-65 // OPEN SOURCE</p>
+      <h1>Gwen <span>Maxine</span> Stacy</h1>
+    </div>
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">开源项目</h2>
       <a class="project" href="114514Player/tv/">
-        <img src="114514Player/tv/portrait.svg" width="54" height="54" alt="">
-        <span><b>114514Player TV</b><small>哔哩哔哩第三方电视客户端</small></span>
-        <span aria-hidden="true">→</span>
+        <span class="project-index" aria-hidden="true">01</span>
+        <img src="114514Player/tv/portrait.svg" width="52" height="52" alt="">
+        <span class="project-meta">
+          <b>114514Player TV</b>
+          <small>哔哩哔哩第三方电视客户端 · Android TV</small>
+        </span>
+        <span class="project-arrow" aria-hidden="true">→</span>
       </a>
     </section>
   </main>
+  <footer>
+    <span>GWEN MAXINE STACY</span>
+    <span>GITHUB PAGES // 2026</span>
+  </footer>
 </body>
 </html>
