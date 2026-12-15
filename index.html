@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>114514Player · GwenMaxineStacy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c100f;color:#f5f7f4;font:16px/1.7 Inter,system-ui,sans-serif}
+main{width:min(1200px,90%);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;border-bottom:1px solid #303936}
+a{color:#abefce;text-decoration:none}
+section{display:grid;grid-template-columns:43% 57%;align-items:center;padding:9vh 0}
+article{padding-right:9%}
+h1{font-size:clamp(32px,4.8vw,62px);letter-spacing:-.055em;line-height:1.1;margin:22px 0}
+p,small{color:#bcc7c1}
+img{display:block;width:100%;border-radius:12px}
+article img{width:84px;border-radius:20px}
+figure{margin:0}
+section figure img{border:5px solid #37413e;box-shadow:0 25px 55px #0008}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
+nav a{background:#a0efc3;color:#082016;padding:12px 18px;border-radius:9px;font-weight:700}
+nav a:hover,nav a:focus{background:white}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figcaption{padding:12px 0 30px}
+footer{border-top:1px solid #303936;flex-wrap:wrap}
+small{display:block}
+@media(max-width:850px){
+  section,aside{grid-template-columns:1fr}
+  section{gap:36px;padding:42px 0}
+  article{padding:0}
+  header,footer{font-size:14px}
+  h1{font-size:clamp(32px,10vw,54px)}
+}
+</style>
+<main>
+<header><strong>GwenMaxineStacy</strong><a href="https://github.com/GwenMaxineStacy/114514Player">GitHub 源码 ↗</a></header>
+<section>
+<article>
+<img src="portrait.svg" alt="">
+<h1>114514Player</h1>
+<strong>Android TV · Google TV · 安卓盒子</strong>
+<p>用遥控器看哔哩哔哩。方向键浏览视频、动态和评论，按确定播放，按菜单键切换画质、配音和字幕。</p>
+<nav>
+<a id="arm32" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.2/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.2-arm32.apk">下载 ARM32</a>
+<a id="arm64" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.2/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.2-arm64.apk">下载 ARM64</a>
+</nav>
+<small id="version">正式版 1.0.2 · APK</small>
+<small>支持 Android 7.0 及以上。32 位系统选 ARM32，64 位系统选 ARM64。</small>
+</article>
+<figure><img src="home.jpg" alt="电视首页的左侧导航和五列视频推荐"></figure>
+</section>
+<aside>
+<figure><img src="menu.jpg" alt="遥控器播放菜单"><figcaption>按菜单键，调整播放选项和弹幕</figcaption></figure>
+<figure><img src="segments.jpg" alt="章节时间线"><figcaption>全屏时按上键，选择章节和精彩片段</figcaption></figure>
+</aside>
+<footer><small>哔哩哔哩第三方客户端</small><a href="https://github.com/GwenMaxineStacy/114514Player/releases">历史版本与校验文件 ↗</a><a href="https://github.com/GwenMaxineStacy/114514Player/issues">反馈问题 ↗</a></footer>
+</main>
+<script>
+async function loadRelease() {
+  const repo = 'GwenMaxineStacy/114514Player';
+  const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+  if (!response.ok) return;
+  const release = await response.json();
+  if (!/^v\d+\.\d+\.\d+$/.test(release.tag_name)) return;
+  const version = release.tag_name.slice(1);
+  const links = ['arm32', 'arm64'].map(arch => {
+    const filename = `io.github.gwenmaxinestacy.player114514.tv-114514-${version}-${arch}.apk`;
+    if (release.assets.some(asset => asset.name === filename)) {
+      return [arch, `https://github.com/${repo}/releases/download/v${version}/${filename}`];
+    }
+  });
+  if (!links.every(Boolean)) return;
+  for (const [arch, url] of links) document.getElementById(arch).href = url;
+  document.getElementById('version').textContent = `正式版 ${version} · APK`;
+}
+loadRelease().catch(() => {});
+</script>
+</html>
