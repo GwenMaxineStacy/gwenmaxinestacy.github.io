@@ -30,19 +30,35 @@ nav img { width:178px }
 nav a:first-child { border-radius:10px; transition:box-shadow .2s }
 nav a:first-child:hover { box-shadow:0 0 26px #72f3bc33 }
 figure { margin:0; min-width:0 }
-.screen { position:relative; background:linear-gradient(145deg,#627279,#181c24 32%,#434653); padding:2px; border-radius:14px; box-shadow:0 26px 56px #000a }
-.screen img { aspect-ratio:16/9; border:6px solid #090a0d; border-radius:12px; background:#111 }
-.screen::before,.screen::after { content:''; position:absolute; width:7%; height:5%; top:100%; background:linear-gradient(155deg,#080a0d,#636b77); clip-path:polygon(72% 0,100% 0,20% 100%,0 100%) }
-.screen::before { left:8% }
-.screen::after { right:8%; transform:scaleX(-1) }
-.views { justify-content:center; gap:clamp(12px,2vw,32px); margin-top:34px }
+.screen {
+  position:relative;
+  aspect-ratio:1350/876;
+  background:#16191d url('room.webp') center/cover;
+  border-radius:16px;
+  box-shadow:0 24px 48px #0008;
+  overflow:hidden;
+}
+.screen::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center,#090c1000 45%,#080c1273 76%,#090c12bd);
+}
+/* Align the screenshot to the inner bezel of the cropped 1350 × 876 photo. */
+.screen img {
+  position:absolute;
+  left:13.33%; top:10.05%; width:73.04%;
+  aspect-ratio:16/9;
+  transform:rotate(.12deg);
+}
+.views { justify-content:center; gap:clamp(12px,2vw,32px); margin-top:16px }
 button { cursor:pointer; font:inherit; font-size:14px; background:none; border:0; border-bottom:2px solid transparent; color:#a7b1c0; padding:9px 4px }
 button[aria-pressed=true] { border-color:#94efc6; color:#94efc6 }
 button:hover { color:white }
-.features { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid #ffffff20; padding:48px 0 }
-.features div { padding:0 12% 0 0 }
-.features div+div { border-left:1px solid #ffffff20; padding:0 8% }
-.features div:last-child { padding-right:0 }
+#highlights { border-block:1px solid #ffffff20; padding:48px 0 }
+.features { display:grid; grid-template-columns:repeat(2,1fr); column-gap:7% }
+.features div { padding:24px 0; border-top:1px solid #ffffff18 }
+.features h3 { color:#a4f2d1 }
 h3 { margin:0; font-size:21px }
 .features p { margin:12px 0 0 }
 #download { padding:72px 0; background:radial-gradient(ellipse at left,#14342f55,transparent 65%) }
@@ -51,12 +67,13 @@ h2 { margin:0 0 26px; font-size:clamp(24px,3vw,38px) }
 small { display:block }
 footer { flex-wrap:wrap; border-top:1px solid #ffffff20; font-size:14px }
 @media(max-width:900px){
-  section,.features { grid-template-columns:1fr; gap:36px; padding:44px 0 }
+  section { grid-template-columns:1fr; gap:36px; padding:44px 0 }
+  .features { grid-template-columns:1fr }
   article { padding:0 }
   h1 { font-size:clamp(40px,10vw,62px) }
   article p { max-width:32em }
   section::before { background:radial-gradient(ellipse at 55% 70%,#20494e,transparent 55%) }
-  .features div,.features div+div { border:0; padding:0 }
+  .features div { padding:18px 0 }
   .views { margin-top:20px }
   header strong { font-size:17px; gap:8px }
   header img { width:34px }
