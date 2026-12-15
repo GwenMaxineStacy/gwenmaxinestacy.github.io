@@ -5,67 +5,28 @@
 <title>114514Player · 电视上的哔哩哔哩第三方客户端</title>
 <meta name="description" content="用遥控器看哔哩哔哩，支持自适应弹幕、双语字幕、AI 配音和音频直通。查看 Android TV 实机画面，前往 GitHub 下载正式版。">
 <link rel="icon" href="portrait.svg">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0c100f;color:#f5f7f4;font:16px/1.7 Inter,system-ui,sans-serif}
-main{width:min(1200px,90%);margin:auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0;border-bottom:1px solid #303936}
-a{color:#abefce;text-decoration:none}
-section{display:grid;grid-template-columns:43% 57%;align-items:center;padding:clamp(40px,7vh,88px) 0}
-article{padding-right:9%}
-h1{font-size:clamp(32px,4.8vw,62px);letter-spacing:-.055em;line-height:1.1;margin:22px 0}
-p,small{color:#bcc7c1}
-img{display:block;width:100%;border-radius:12px}
-article img{width:84px;border-radius:20px}
-figure{margin:0}
-section figure img{border:5px solid #37413e;box-shadow:0 25px 55px #0008}
-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 12px}
-nav a{background:#a0efc3;color:#082016;padding:12px 18px;border-radius:9px;font-weight:700}
-nav a:hover,nav a:focus{background:white}
-aside{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-figcaption{padding:12px 0 30px}
-footer{border-top:1px solid #303936;flex-wrap:wrap}
-small{display:block}
-@media(max-width:850px){
-  section,aside{grid-template-columns:1fr}
-  section{gap:36px;padding:42px 0}
-  article{padding:0}
-  header,footer{font-size:14px}
-  h1{font-size:clamp(32px,10vw,54px)}
-}
-body{background:radial-gradient(ellipse at 82% 12%,#17332a,transparent 45%),#0c100f}
-header strong{display:flex;align-items:center;gap:12px}
-header img{width:38px;border-radius:10px}
-article strong,h3{color:#a0efc3}
-article p{font-size:18px}
-nav{align-items:center;gap:20px}
-nav a{background:transparent;color:#abefce;padding:0}
-nav a:hover,nav a:focus-visible{background:transparent;text-decoration:underline}
-nav img{width:184px;border-radius:0}
-a:hover{text-decoration:underline}
-a:focus-visible{outline:3px solid white;outline-offset:5px}
-h2{font-size:clamp(24px,3vw,36px);line-height:1.3;margin:0 0 24px}
-h3{font-size:19px;margin:0 0 6px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid #36453f;padding:32px 0 46px}
-.features p{margin:0}
-#download{padding:32px 0;border-top:1px solid #36453f}
-#download a{display:inline-block;background:#a0efc3;color:#082016;padding:10px 18px;border-radius:8px;font-weight:700;margin:0 10px 12px 0}
-@media(max-width:850px){.features{grid-template-columns:1fr;gap:18px}nav{gap:14px}nav img{width:158px}}
-</style>
+<link rel="stylesheet" href="site.css">
 <main>
 <header><strong><img src="portrait.svg" alt="">114514Player</strong><a href="https://github.com/GwenMaxineStacy/114514Player">GitHub 项目 ↗</a></header>
 <section>
 <article>
 <strong>Android TV · Google TV · 安卓盒子</strong>
-<h1>用遥控器，<br>看哔哩哔哩。</h1>
-<p>114514Player 是为电视打造的第三方客户端。左侧切换栏目，右侧翻评论，视频继续播放。按住确定键临时倍速，松开就恢复。</p>
+<h1>用遥控器，<br>看<span>哔哩哔哩</span>。</h1>
+<p>专为电视打造的哔哩哔哩第三方客户端。用方向键挑视频，按住确定键临时倍速，打开侧边栏边看边翻评论。</p>
 <nav aria-label="项目链接">
   <a href="https://github.com/GwenMaxineStacy/114514Player/releases/latest"><img src="download.svg" alt="在 GitHub 下载正式版"></a>
   <a href="https://github.com/GwenMaxineStacy/114514Player">查看源码 ↗</a>
 </nav>
 <small>简体中文 / English　·　<a href="#download">按系统架构下载 ↓</a></small>
 </article>
-<figure><img src="home.jpg" alt="电视首页的左侧导航和五列视频推荐"></figure>
+<figure>
+  <div class="screen"><img id="preview" src="home.jpg" alt="首页推荐"></div>
+  <figcaption class="views" aria-label="实机界面预览">
+    <button aria-pressed="true" data-image="home.jpg">首页推荐</button>
+    <button aria-pressed="false" data-image="menu.jpg">播放菜单</button>
+    <button aria-pressed="false" data-image="segments.jpg">章节时间线</button>
+  </figcaption>
+</figure>
 </section>
 <div class="features">
   <div>
@@ -81,11 +42,6 @@ h3{font-size:19px;margin:0 0 6px}
     <p>同时显示两种语言的字幕。遇到提供 AI 配音的视频，打开菜单就能在配音与原声之间切换。</p>
   </div>
 </div>
-<h2>遥控器上的两个快捷入口</h2>
-<aside>
-<figure><img src="menu.jpg" alt="遥控器播放菜单"><figcaption>按菜单键，调整播放选项和弹幕</figcaption></figure>
-<figure><img src="segments.jpg" alt="章节时间线"><figcaption>全屏时按上键，选择章节和精彩片段</figcaption></figure>
-</aside>
 <div id="download">
 <h2>选择适合电视的安装包</h2>
 <a id="arm32" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.4/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.4-arm32.apk">下载 ARM32</a>
@@ -100,6 +56,15 @@ h3{font-size:19px;margin:0 0 6px}
 <footer><small>哔哩哔哩第三方客户端</small><a href="https://github.com/GwenMaxineStacy/114514Player/releases">历史版本与校验文件 ↗</a><a href="https://github.com/GwenMaxineStacy/114514Player/issues">反馈问题 ↗</a></footer>
 </main>
 <script>
+const preview = document.getElementById('preview');
+const buttons = document.querySelectorAll('.views button');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    preview.src = button.dataset.image;
+    preview.alt = button.textContent;
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+  });
+}
 async function loadRelease() {
   const repo = 'GwenMaxineStacy/114514Player';
   const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
