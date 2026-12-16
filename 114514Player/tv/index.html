@@ -43,9 +43,9 @@
     </article>
 
     <figure>
-      <div class="screen">
+      <button class="screen" type="button" aria-label="全屏查看当前截图" aria-haspopup="dialog">
         <img id="preview" src="home.jpg" alt="首页推荐" fetchpriority="high">
-      </div>
+      </button>
       <figcaption class="views" role="group" aria-label="实机界面预览">
         <button type="button" aria-pressed="true" data-image="home.jpg">首页推荐</button>
         <button type="button" aria-pressed="false" data-image="menu.jpg">播放菜单</button>
@@ -110,11 +110,11 @@
           <p class="section-kicker">RELEASE PACKAGE</p>
           <h2 id="download-title">选择适合电视的安装包</h2>
         </div>
-        <span id="version" class="version-badge">正式版 1.0.4 · APK</span>
+        <span id="version" class="version-badge">正式版 1.0.5 · APK</span>
       </div>
 
       <div class="arch-grid">
-        <a id="arm64" class="arch-card arch-primary" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.4/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.4-arm64.apk">
+        <a id="arm64" class="arch-card arch-primary" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm64.apk">
           <div class="arch-top">
             <strong>ARM64</strong>
             <span class="arch-badge">推荐 · 64 位</span>
@@ -123,7 +123,7 @@
           <span class="arch-cta">下载 ARM64 APK ↓</span>
         </a>
 
-        <a id="arm32" class="arch-card" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.4/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.4-arm32.apk">
+        <a id="arm32" class="arch-card" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm32.apk">
           <div class="arch-top">
             <strong>ARM32</strong>
             <span class="arch-badge">32 位兼容</span>
@@ -151,6 +151,12 @@
   </footer>
 </main>
 
+<dialog id="viewer" aria-label="实机截图">
+  <img alt="">
+  <button type="button" aria-label="上一张" data-step="-1">‹</button>
+  <button type="button" aria-label="下一张" data-step="1">›</button>
+  <button type="button" aria-label="关闭" autofocus>×</button>
+</dialog>
 <script>
 const preview = document.getElementById('preview');
 const buttons = document.querySelectorAll('.views button');
@@ -165,6 +171,32 @@ for (const button of buttons) {
     requestAnimationFrame(() => preview.classList.remove('is-switching'));
   });
 }
+
+const viewer = document.getElementById('viewer');
+const fullImage = viewer.querySelector('img');
+function syncImage() {
+  fullImage.src = preview.src;
+  fullImage.alt = preview.alt;
+}
+document.querySelector('.screen').addEventListener('click', () => {
+  syncImage();
+  viewer.showModal();
+});
+function advance(step) {
+  const index = Array.from(buttons).findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  buttons[(index + step + buttons.length) % buttons.length].click();
+  syncImage();
+}
+viewer.addEventListener('click', event => {
+  if (event.target.dataset.step) advance(Number(event.target.dataset.step));
+  else viewer.close();
+});
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    advance(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
 
 async function loadRelease() {
   const repo = 'GwenMaxineStacy/114514Player';
