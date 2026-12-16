@@ -162,10 +162,12 @@ small { display: block; font-size: 13px; }
   body::before {
     background: radial-gradient(#ff87bc42 1px, transparent 1.4px) 0 0 / 6px 6px;
   }
-  @media (min-width: 821px) and (aspect-ratio > 5/4) {
+  @media (min-width: 1200px) and (aspect-ratio > 5/4) {
     .panel {
       mask-image: linear-gradient(90deg, #0006, #0009 22%, black 34%);
     }
+  }
+  @media (min-width: 821px) and (aspect-ratio > 5/4) {
     h1 { font-size: min(8.9vw, 16svh); }
     h2 { text-shadow: 0 1px 4px #000; }
   }
