@@ -328,26 +328,14 @@ h2 {
 }
 
 .screen {
-  position: relative;
   display: block;
-  width: 98%;
-  max-width: 980px;
-  margin: 1% auto 1.5%;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin: 0;
   padding: 0;
   border: 0;
-  background: black;
+  background: transparent;
   cursor: zoom-in;
-  box-shadow: 0 16px 36px #17122645;
-}
-
-/* Use only the original TV bezel, outside the 16:9 screenshot. */
-.screen::after {
-  content: "";
-  position: absolute;
-  inset: -1.12% -0.62% -1.87%;
-  border-image: url('bezel.webp') 6 6 10 / 1.1% 0.61% 1.82% stretch;
-  pointer-events: none;
+  box-shadow: 0 8px 24px #17122630;
 }
 
 .screen img {
