@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0e">
+  <meta name="theme-color" content="#fdf8fb">
   <title>114514Player · 电视上的哔哩哔哩第三方客户端</title>
   <meta name="description" content="用遥控器看哔哩哔哩，支持自适应弹幕、双语字幕、AI 配音和音频直通。查看 Android TV 实机画面，前往 GitHub 下载正式版。">
   <link rel="canonical" href="https://gwenmaxinestacy.github.io/114514Player/tv/">
   <link rel="icon" href="portrait.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <header>
+<header class="site-header">
+  <div class="header-inner">
     <div class="header-left">
       <a class="brand" href="./">
         <img src="portrait.svg" width="38" height="38" alt="">
@@ -23,174 +23,209 @@
       </a>
       <a class="back-home" href="../../">← Gwen Maxine Stacy</a>
     </div>
-    <a class="header-link" href="https://github.com/GwenMaxineStacy/114514Player">GitHub 项目 ↗</a>
-  </header>
+    <nav class="header-nav" aria-label="页面导航">
+      <a class="nav-jump" href="#showcase">实机画面</a>
+      <a class="nav-jump" href="#highlights">项目亮点</a>
+      <a class="nav-jump" href="#download">下载 APK</a>
+      <a class="header-link" href="https://github.com/GwenMaxineStacy/114514Player">GitHub 项目 ↗</a>
+    </nav>
+  </div>
+</header>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <article>
-      <p class="platform-tag">ANDROID TV · GOOGLE TV · 安卓盒子</p>
-      <h1 id="hero-title">用遥控器，<br>看<span>哔哩哔哩</span>。</h1>
-      <p class="lead">专为电视打造的哔哩哔哩第三方客户端，支持简体中文和英文。用方向键挑视频，按住确定键临时倍速，打开侧边栏边看边翻评论。</p>
-      <nav aria-label="项目链接">
-        <a class="btn-primary" href="#download">下载电视版 APK ↓</a>
-        <a class="btn-secondary" href="https://github.com/GwenMaxineStacy/114514Player">查看源码 ↗</a>
-      </nav>
-      <p class="hero-links">
-        <a href="#highlights">项目亮点 ↓</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/GwenMaxineStacy/114514Player/releases/latest">GitHub Releases ↗</a>
-      </p>
-    </article>
+<main>
+  <section class="hero-band" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <article class="hero-copy">
+        <p class="platform-tag">Android TV · Google TV · 安卓盒子</p>
+        <h1 id="hero-title">用遥控器，<br>看<span class="brush-accent">哔哩哔哩</span>。</h1>
+        <p class="lead">专为电视打造的哔哩哔哩第三方客户端，支持简体中文和英文。用方向键挑视频，按住确定键临时倍速，打开侧边栏边看边翻评论。</p>
+        <nav class="hero-actions" aria-label="项目链接">
+          <a class="btn-primary" href="#download">下载电视版 APK ↓</a>
+          <a class="btn-secondary" href="https://github.com/GwenMaxineStacy/114514Player">查看源码 ↗</a>
+        </nav>
+        <p class="hero-links">
+          <a href="#highlights">项目亮点 ↓</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://github.com/GwenMaxineStacy/114514Player/releases/latest">GitHub Releases ↗</a>
+        </p>
+      </article>
+      <figure class="tv-stage" id="showcase">
+        <button class="screen" type="button" aria-label="全屏查看当前截图" aria-haspopup="dialog">
+          <img id="preview" src="home.jpg" alt="首页推荐" fetchpriority="high">
+        </button>
 
-    <figure>
-      <button class="screen" type="button" aria-label="全屏查看当前截图" aria-haspopup="dialog">
-        <img id="preview" src="home.jpg" alt="首页推荐" fetchpriority="high">
-      </button>
-      <figcaption class="views" role="group" aria-label="实机界面预览">
-        <button type="button" aria-pressed="true" data-image="home.jpg">首页推荐</button>
-        <button type="button" aria-pressed="false" data-image="menu.jpg">播放菜单</button>
-        <button type="button" aria-pressed="false" data-image="segments.jpg">章节时间线</button>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section id="highlights" aria-labelledby="highlights-title">
-    <div class="section-head">
-      <p class="section-kicker">SPECIFICATIONS // 01–08</p>
-      <h2 id="highlights-title">项目亮点</h2>
-    </div>
-    <div class="features">
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">01</span>
-        <h3>从追番到看直播</h3>
-        <p>涵盖官方和第三方客户端几乎所有功能。追番、看直播、刷动态、查私信和管理收藏，都能在电视上完成。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">02</span>
-        <h3>一支遥控器完成所有操作</h3>
-        <p>方向键选片，确定键播放，菜单键调出当前选项，返回键收起。长按确定临时倍速，松开就恢复。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">03</span>
-        <h3>为大屏设计的布局</h3>
-        <p>左侧切换栏目，白框标出焦点，右侧边看边翻评论和推荐。调节首页列数，让封面大小适合观看距离。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">04</span>
-        <h3>一键续播，精准跳转</h3>
-        <p>从首页接着看。全屏时按上键选章节和精彩时刻，按下键预览画面。空降助手跳过的片段也能一键撤销。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">05</span>
-        <h3>全面支持主流音视频格式</h3>
-        <p>自动优选 AVC、HEVC、AV1 和音轨。支持 4K、HDR、杜比视界、杜比全景声、Hi-Res 和音频直通，实际效果取决于片源和设备。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">06</span>
-        <h3>自适应弹幕</h3>
-        <p>弹幕跟随屏幕刷新率，目标最高 60 帧。根据性能调整屏蔽等级和同屏数量，智能防挡减少对人物的遮挡。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">07</span>
-        <h3>双语字幕与 AI 配音</h3>
-        <p>同时显示两种语言的字幕，在 B 站 AI 配音与原声间切换。开启响度均衡，减小切换视频时的音量差。</p>
-      </article>
-      <article class="feature-item">
-        <span class="spec-num" aria-hidden="true">08</span>
-        <h3>应用内更新，支持回滚</h3>
-        <p>自动匹配系统架构并校验安装包签名。Android 9 及以上可回滚到兼容的历史版本，回滚时自动关闭更新。</p>
-      </article>
+        <figcaption class="views" role="group" aria-label="实机界面预览">
+          <button type="button" aria-pressed="true" data-image="home.jpg" data-index="01">首页推荐</button>
+          <button type="button" aria-pressed="false" data-image="menu.jpg" data-index="02">播放菜单</button>
+          <button type="button" aria-pressed="false" data-image="segments.jpg" data-index="03">章节时间线</button>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="download" aria-labelledby="download-title">
-    <div class="download-panel">
-      <div class="download-head">
-        <div>
-          <p class="section-kicker">RELEASE PACKAGE</p>
-          <h2 id="download-title">选择适合电视的安装包</h2>
+  <div class="page-wrap">
+    <section id="highlights" aria-labelledby="highlights-title">
+      <div class="section-head">
+        <h2 id="highlights-title">项目亮点</h2>
+      </div>
+      <div class="features">
+        <article class="feature-item">
+          <h3>从追番到看直播</h3>
+          <p>追番、看直播、刷动态、查私信和管理收藏，都能在电视上完成。</p>
+        </article>
+        <article class="feature-item">
+          <h3>一支遥控器完成所有操作</h3>
+          <p>方向键选片，确定键播放，菜单键调出当前选项，返回键收起。长按确定临时倍速，松开就恢复。</p>
+        </article>
+        <article class="feature-item">
+          <h3>为大屏设计的布局</h3>
+          <p>左侧切换栏目，描边标出焦点，右侧边看边翻评论和推荐。调节首页列数，让封面大小适合观看距离。</p>
+        </article>
+        <article class="feature-item">
+          <h3>一键续播，精准跳转</h3>
+          <p>从首页接着看。全屏时按上键选章节和精彩时刻，按下键预览画面。空降助手跳过的片段也能一键撤销。</p>
+        </article>
+        <article class="feature-item">
+          <h3>全面支持主流音视频格式</h3>
+          <p>自动优选 AVC、HEVC、AV1 和音轨。支持 4K、HDR、杜比视界、杜比全景声、Hi-Res 和音频直通，实际效果取决于片源和设备。</p>
+        </article>
+        <article class="feature-item">
+          <h3>自适应弹幕</h3>
+          <p>弹幕跟随屏幕刷新率，目标最高 60 帧。根据性能调整屏蔽等级和同屏数量，智能防挡减少对人物的遮挡。</p>
+        </article>
+        <article class="feature-item">
+          <h3>双语字幕与 AI 配音</h3>
+          <p>同时显示两种语言的字幕，在 B 站 AI 配音与原声间切换。开启响度均衡，减小切换视频时的音量差。</p>
+        </article>
+        <article class="feature-item">
+          <h3>应用内更新，支持回滚</h3>
+          <p>自动匹配系统架构并校验安装包签名。Android 9 及以上可回滚到兼容的历史版本，回滚时自动关闭更新。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" aria-labelledby="download-title">
+      <div class="download-panel">
+        <div class="download-head">
+          <div>
+            <h2 id="download-title">选择适合电视的安装包</h2>
+          </div>
+          <span id="version" class="version-badge">正式版 1.0.5 · APK</span>
         </div>
-        <span id="version" class="version-badge">正式版 1.0.5 · APK</span>
+
+        <div class="arch-grid">
+          <a id="arm64" class="arch-card arch-primary" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm64.apk">
+            <div class="arch-top">
+              <strong>ARM64</strong>
+              <span class="arch-badge">推荐 · 64 位</span>
+            </div>
+            <span class="arch-desc">适用于大多数新款 Android TV、Google TV 与 64 位电视盒子</span>
+            <span class="arch-cta">下载 ARM64 APK ↓</span>
+          </a>
+
+          <a id="arm32" class="arch-card" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm32.apk">
+            <div class="arch-top">
+              <strong>ARM32</strong>
+              <span class="arch-badge">32 位兼容</span>
+            </div>
+            <span class="arch-desc">适用于 32 位系统或较老的智能电视与机顶盒设备</span>
+            <span class="arch-cta">下载 ARM32 APK ↓</span>
+          </a>
+        </div>
+
+        <div class="download-notes">
+          <small>支持 Android 7.0 及以上。32 位系统选 ARM32，64 位系统选 ARM64。</small>
+          <p>如需回滚，请先备份设置，在设置中开启「检查更新」，再从「历史版本」选择兼容版本。</p>
+          <a class="guide-link" href="https://github.com/GwenMaxineStacy/114514Player#遥控器速查">在 GitHub 查看完整指南 ↗</a>
+        </div>
       </div>
+    </section>
 
-      <div class="arch-grid">
-        <a id="arm64" class="arch-card arch-primary" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm64.apk">
-          <div class="arch-top">
-            <strong>ARM64</strong>
-            <span class="arch-badge">推荐 · 64 位</span>
-          </div>
-          <span class="arch-desc">适用于大多数新款 Android TV、Google TV 与 64 位电视盒子</span>
-          <span class="arch-cta">下载 ARM64 APK ↓</span>
-        </a>
-
-        <a id="arm32" class="arch-card" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm32.apk">
-          <div class="arch-top">
-            <strong>ARM32</strong>
-            <span class="arch-badge">32 位兼容</span>
-          </div>
-          <span class="arch-desc">适用于 32 位系统或较老的智能电视与机顶盒设备</span>
-          <span class="arch-cta">下载 ARM32 APK ↓</span>
-        </a>
+    <footer>
+      <a class="footer-home" href="../../">← Gwen Maxine Stacy</a>
+      <small>AI 生成客厅场景 · 应用实机截图</small>
+      <div class="footer-links">
+        <a href="https://github.com/GwenMaxineStacy/114514Player/releases">历史版本与校验文件 ↗</a>
+        <a href="https://github.com/GwenMaxineStacy/114514Player/issues">反馈问题 ↗</a>
       </div>
-
-      <div class="download-notes">
-        <small>支持 Android 7.0 及以上。32 位系统选 ARM32，64 位系统选 ARM64。</small>
-        <p>如需回滚，请先备份设置，再从「设置 → 其它设置 → 历史版本」选择兼容版本。</p>
-        <a class="guide-link" href="https://github.com/GwenMaxineStacy/114514Player#遥控器速查">在 GitHub 查看完整指南 ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <a href="../../">← Gwen Maxine Stacy</a>
-    <small>AI 生成客厅场景 · 应用实机截图</small>
-    <div class="footer-links">
-      <a href="https://github.com/GwenMaxineStacy/114514Player/releases">历史版本与校验文件 ↗</a>
-      <a href="https://github.com/GwenMaxineStacy/114514Player/issues">反馈问题 ↗</a>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </main>
 
 <dialog id="viewer" aria-label="实机截图">
   <img alt="">
+  <p class="viewer-caption" id="viewer-caption" aria-live="polite"></p>
   <button type="button" aria-label="上一张" data-step="-1">‹</button>
   <button type="button" aria-label="下一张" data-step="1">›</button>
-  <button type="button" aria-label="关闭" autofocus>×</button>
+  <button type="button" aria-label="关闭" data-close autofocus>×</button>
 </dialog>
+
 <script>
 const preview = document.getElementById('preview');
-const buttons = document.querySelectorAll('.views button');
-for (const button of buttons) {
+const buttons = Array.from(document.querySelectorAll('.views button'));
+const viewer = document.getElementById('viewer');
+const fullImage = viewer.querySelector('img');
+const viewerCaption = document.getElementById('viewer-caption');
+
+function activeIndex() {
+  const idx = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  return idx >= 0 ? idx : 0;
+}
+
+function updateLabels(index) {
+  const button = buttons[index];
+  if (!button) return;
+  const num = button.dataset.index || String(index + 1).padStart(2, '0');
+  const total = String(buttons.length).padStart(2, '0');
+  const text = `${num} / ${total} · ${button.textContent.trim()}`;
+  if (viewerCaption) viewerCaption.textContent = text;
+}
+
+for (const [index, button] of buttons.entries()) {
   button.addEventListener('click', () => {
     const nextSrc = button.dataset.image;
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    updateLabels(index);
     if (preview.getAttribute('src') === nextSrc) return;
     preview.classList.add('is-switching');
     preview.src = nextSrc;
-    preview.alt = button.textContent;
-    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    preview.alt = button.textContent.trim();
     requestAnimationFrame(() => preview.classList.remove('is-switching'));
   });
 }
 
-const viewer = document.getElementById('viewer');
-const fullImage = viewer.querySelector('img');
 function syncImage() {
   fullImage.src = preview.src;
   fullImage.alt = preview.alt;
+  updateLabels(activeIndex());
 }
+
 document.querySelector('.screen').addEventListener('click', () => {
   syncImage();
   viewer.showModal();
 });
+
 function advance(step) {
-  const index = Array.from(buttons).findIndex(button => button.getAttribute('aria-pressed') === 'true');
-  buttons[(index + step + buttons.length) % buttons.length].click();
+  const next = (activeIndex() + step + buttons.length) % buttons.length;
+  buttons[next].click();
   syncImage();
 }
+
 viewer.addEventListener('click', event => {
-  if (event.target.dataset.step) advance(Number(event.target.dataset.step));
-  else viewer.close();
+  const stepButton = event.target.closest('[data-step]');
+  if (stepButton) {
+    advance(Number(stepButton.dataset.step));
+    return;
+  }
+  if (event.target.closest('.viewer-caption')) return;
+  viewer.close();
 });
+
+viewer.addEventListener('cancel', event => {
+  event.preventDefault();
+  viewer.close();
+});
+
 viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
