@@ -9,7 +9,10 @@
   font-display: swap;
 }
 :root {
-  --midtown: url('../../rooftop.webp');
+  --midtown: var(--wide);
+  --wide: url('../../avenue.webp?v=manhattan65');
+  --medium: url('../../rooftop.webp?v=manhattan65');
+  --mobile: url('../../landing.webp?v=manhattan65');
   --paper: #fff6f8;
   --paper-soft: #f9eaf3;
   --paper-card: rgba(255, 253, 255, 0.9);
@@ -47,6 +50,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+}
+
+@media (max-width: 1199px) {
+  :root { --midtown: var(--medium); }
+}
+@media (max-width: 600px) {
+  :root { --midtown: var(--mobile); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -848,7 +858,9 @@ dialog::backdrop {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --midtown: url('../../landing-night.webp');
+    --wide: url('../../avenue-night.webp?v=manhattan65');
+    --medium: url('../../rooftop-night.webp?v=manhattan65');
+    --mobile: url('../../landing-night.webp?v=manhattan65');
     --paper: #151225;
     --paper-card: #211d34;
     --paper-solid: #262039;
