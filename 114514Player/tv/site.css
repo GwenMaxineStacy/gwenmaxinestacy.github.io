@@ -856,3 +856,54 @@ dialog::backdrop {
     padding: 20px 18px;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151225;
+    --paper-card: #211d34;
+    --paper-solid: #262039;
+    --ink: #fff6fb;
+    --ink-soft: #e5dff2;
+    --ink-muted: #c7bed8;
+    --pink-deep: #ff93c2;
+    --cyan-deep: #83f1fa;
+    --border-ink: 2px solid #ada1bf;
+  }
+  :focus-visible { outline-color: var(--cyan-bright); }
+  .site-header { background: #151225f2; }
+  .brand img { filter: invert(1); }
+  .back-home { border-color: #ada1bf; }
+  .hero-band {
+    background: radial-gradient(#fa6caf24 1px, transparent 1.4px) 0 0 / 7px 7px,
+                linear-gradient(100deg, #25152f 12%, #151225f7 39%, #301d46a3 75%, #72295580),
+                var(--midtown) center / cover;
+  }
+  .tagline span {
+    background: linear-gradient(transparent 76%, #226078 76% 93%, transparent 93%);
+  }
+  .btn-primary, .views button[aria-pressed="true"] {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .btn-primary:hover { background: #ffd9ed; }
+  .btn-secondary { background: var(--paper-solid); }
+  .btn-secondary:hover, .header-link:hover { background: #413054; }
+  .feature-item:has(img) {
+    background: linear-gradient(120deg, #221c34, #30213c);
+    box-shadow: 5px 5px #100d1c;
+  }
+  .download-panel {
+    background: radial-gradient(#ed90bd24 1px, transparent 1.5px) 0 0 / 12px 12px,
+                linear-gradient(145deg, #201b31, #3b203f 50%, #173444);
+    box-shadow: 6px 6px #100d1c;
+  }
+  .arch-primary { background: #131122; }
+  .arch-badge, .arch-primary .arch-badge { color: var(--paper); }
+  .download-notes { border-color: #ada1bf; }
+  @media (max-width: 960px) {
+    .hero-band {
+      background: linear-gradient(#25152f 0%, #151225 44%, #31184194 100%),
+                  var(--midtown) center bottom / 100% auto no-repeat;
+    }
+  }
+}

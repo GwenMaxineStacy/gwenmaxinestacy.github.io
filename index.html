@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff2ed">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151225">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff2ed">
   <title>Gwen Maxine Stacy · 开源项目</title>
   <meta name="description" content="GwenMaxineStacy 的开源项目。查看 114514Player 电视版实机界面、使用指南与正式版下载。">
   <link rel="icon" href="114514Player/tv/favicon.svg">
@@ -17,10 +19,11 @@
   </header>
   <main>
     <h1><span>Gwen</span> <em>Maxine</em> <span>Stacy</span></h1>
-    <div class="panel">
+    <picture class="panel">
+      <source media="(max-width: 600px)" srcset="landing.webp">
+      <source media="(max-width: 1199px)" srcset="rooftop.webp">
       <img class="scene" src="avenue.webp" alt="" fetchpriority="high">
-    </div>
-
+    </picture>
     <section aria-labelledby="projects">
       <h2 id="projects">开源项目</h2>
       <a class="project" href="114514Player/tv/index.html">
@@ -29,21 +32,6 @@
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </section>
-    <nav aria-label="切换纽约水彩背景">
-      <button aria-pressed="true" aria-label="长街远景"><img src="avenue-small.webp" alt=""></button>
-      <button aria-pressed="false" aria-label="屋顶水塔"><img src="rooftop-small.webp" alt=""></button>
-      <button aria-pressed="false" aria-label="消防梯近景"><img src="landing-small.webp" alt=""></button>
-    </nav>
   </main>
-  <script>
-    const scene = document.querySelector('.scene');
-    const views = document.querySelectorAll('nav button');
-    for (const view of views) {
-      view.addEventListener('click', () => {
-        scene.src = view.querySelector('img').getAttribute('src').replace('-small.webp', '.webp');
-        for (const item of views) item.setAttribute('aria-pressed', item === view);
-      });
-    }
-  </script>
 </body>
 </html>
