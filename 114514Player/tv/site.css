@@ -334,8 +334,12 @@ h2 {
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: zoom-in;
-  box-shadow: 0 8px 24px #17122630;
+  cursor: pointer;
+  --offset: clamp(3px, 0.4vw, 6px);
+  box-shadow:
+    calc(-1 * var(--offset)) var(--offset) 0 var(--cyan-bright),
+    var(--offset) calc(-1 * var(--offset)) 0 var(--pink-bright),
+    0 8px 24px #17122630;
 }
 
 .screen img {
@@ -731,10 +735,14 @@ dialog::backdrop {
   right: auto;
 }
 
-#viewer button:focus-visible,
-.screen:focus-visible {
+#viewer button:focus-visible {
   outline: 3px solid var(--cyan-bright);
   outline-offset: 3px;
+}
+
+.screen:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: calc(var(--offset) + 2px);
 }
 
 /* Tablet & Mobile Responsive */
