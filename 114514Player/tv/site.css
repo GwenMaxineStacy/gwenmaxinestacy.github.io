@@ -859,6 +859,7 @@ dialog::backdrop {
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --midtown: url('../../landing-night.webp');
     --paper: #151225;
     --paper-card: #211d34;
     --paper-solid: #262039;
@@ -875,7 +876,7 @@ dialog::backdrop {
   .back-home { border-color: #ada1bf; }
   .hero-band {
     background: radial-gradient(#fa6caf24 1px, transparent 1.4px) 0 0 / 7px 7px,
-                linear-gradient(100deg, #25152f 12%, #151225f7 39%, #301d46a3 75%, #72295580),
+                linear-gradient(100deg, #25152f 12%, #151225f7 39%, #301d4630 75%, transparent),
                 var(--midtown) center / cover;
   }
   .tagline span {
@@ -902,7 +903,7 @@ dialog::backdrop {
   .download-notes { border-color: #ada1bf; }
   @media (max-width: 960px) {
     .hero-band {
-      background: linear-gradient(#25152f 0%, #151225 44%, #31184194 100%),
+      background: linear-gradient(#25152f 0%, #151225 44%, transparent 100%),
                   var(--midtown) center bottom / 100% auto no-repeat;
     }
   }
