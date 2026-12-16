@@ -329,37 +329,30 @@ h2 {
 
 .screen {
   position: relative;
-  width: 100%;
-  max-width: 980px;
-  aspect-ratio: 16 / 9;
   display: block;
-  border: 0;
-  outline: var(--border-ink);
+  width: 98%;
+  max-width: 980px;
+  margin: 1% auto 1.5%;
+  aspect-ratio: 16 / 9;
   padding: 0;
+  border: 0;
+  background: black;
   cursor: zoom-in;
-  background: #14191b url('room.webp') 50% 15% / cover no-repeat;
-  overflow: hidden;
-  border-radius: 3px;
-  box-shadow:
-    0 20px 44px rgba(23, 18, 38, 0.24),
-    5px 5px 0 var(--pink-bright);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 16px 36px #17122645;
 }
 
-.screen:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow:
-    0 24px 48px rgba(23, 18, 38, 0.28),
-    7px 7px 0 var(--cyan-bright);
-}
-
-/* 1536 × 864 crop starts at y=24. The TV is centered at (768, 440). */
-.screen img {
+/* Use only the original TV bezel, outside the 16:9 screenshot. */
+.screen::after {
+  content: "";
   position: absolute;
-  left: 50%;
-  top: 48.148%;
-  transform: translate(-50%, -50%);
-  width: 61.6%;
+  inset: -1.12% -0.62% -1.87%;
+  border-image: url('bezel.webp') 6 6 10 / 1.1% 0.61% 1.82% stretch;
+  pointer-events: none;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
