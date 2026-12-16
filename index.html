@@ -6,31 +6,44 @@
   <meta name="theme-color" content="#fff2ed">
   <title>Gwen Maxine Stacy · 开源项目</title>
   <meta name="description" content="GwenMaxineStacy 的开源项目。查看 114514Player 电视版实机界面、使用指南与正式版下载。">
-  <link rel="icon" href="114514Player/tv/portrait.svg">
+  <link rel="icon" href="114514Player/tv/favicon.svg">
   <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
 
   <header>
-    <a class="brand" href="./">GMS</a>
-    <a class="gh-link" href="https://github.com/GwenMaxineStacy">GitHub ↗</a>
+    <a class="brand" href="./" aria-label="Gwen Maxine Stacy 首页">GMS</a>
+    <a class="github" href="https://github.com/GwenMaxineStacy">GitHub <span>↗</span></a>
   </header>
   <main>
-    <div class="hero">
-      <h1>Gwen<br><em>Maxine</em> Stacy</h1>
+    <h1><span>Gwen</span> <em>Maxine</em> <span>Stacy</span></h1>
+    <div class="panel">
+      <img class="scene" src="avenue.webp" alt="" fetchpriority="high">
     </div>
-    <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading">开源项目</h2>
-      <a class="project" href="114514Player/tv/">
-        <img src="114514Player/tv/portrait.svg" width="52" height="52" alt="">
-        <span class="project-meta">
-          <b>114514Player TV</b>
-          <small>哔哩哔哩第三方电视客户端 · Android TV</small>
-        </span>
-        <span class="project-arrow" aria-hidden="true">→</span>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">开源项目</h2>
+      <a class="project" href="114514Player/tv/index.html">
+        <img src="114514Player/tv/portrait.svg" width="50" height="50" alt="">
+        <span><b>114514Player TV</b><small>B 站第三方电视客户端</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </section>
+    <nav aria-label="切换纽约水彩背景">
+      <button aria-pressed="true" aria-label="长街远景"><img src="avenue-small.webp" alt=""></button>
+      <button aria-pressed="false" aria-label="屋顶水塔"><img src="rooftop-small.webp" alt=""></button>
+      <button aria-pressed="false" aria-label="消防梯近景"><img src="landing-small.webp" alt=""></button>
+    </nav>
   </main>
-
+  <script>
+    const scene = document.querySelector('.scene');
+    const views = document.querySelectorAll('nav button');
+    for (const view of views) {
+      view.addEventListener('click', () => {
+        scene.src = view.querySelector('img').getAttribute('src').replace('-small.webp', '.webp');
+        for (const item of views) item.setAttribute('aria-pressed', item === view);
+      });
+    }
+  </script>
 </body>
 </html>

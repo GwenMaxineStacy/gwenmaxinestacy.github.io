@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fdf8fb">
-  <title>114514Player · 电视上的哔哩哔哩第三方客户端</title>
-  <meta name="description" content="用遥控器看哔哩哔哩，支持自适应弹幕、双语字幕、AI 配音和音频直通。查看 Android TV 实机画面，前往 GitHub 下载正式版。">
+  <title>114514Player · B 站第三方电视客户端</title>
+  <meta name="description" content="用遥控器看最爱的 UP 主，支持自适应弹幕、双语字幕、AI 配音和音频直通。查看 Android TV 实机画面，前往 GitHub 下载正式版。">
   <link rel="canonical" href="https://gwenmaxinestacy.github.io/114514Player/tv/">
-  <link rel="icon" href="portrait.svg">
+  <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -17,11 +17,11 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <a class="brand" href="./">
+      <a class="brand" href="index.html">
         <img src="portrait.svg" width="38" height="38" alt="">
         <span>114514Player</span>
       </a>
-      <a class="back-home" href="../../">← Gwen Maxine Stacy</a>
+      <a class="back-home" href="../../index.html">← Gwen Maxine Stacy</a>
     </div>
     <nav class="header-nav" aria-label="页面导航">
       <a class="nav-jump" href="#showcase">实机画面</a>
@@ -36,18 +36,13 @@
   <section class="hero-band" aria-labelledby="hero-title">
     <div class="hero-inner">
       <article class="hero-copy">
-        <p class="platform-tag">Android TV · Google TV · 安卓盒子</p>
-        <h1 id="hero-title">用遥控器，<br>看<span class="brush-accent">哔哩哔哩</span>。</h1>
-        <p class="lead">专为电视打造的哔哩哔哩第三方客户端，支持简体中文和英文。用方向键挑视频，按住确定键临时倍速，打开侧边栏边看边翻评论。</p>
+        <h1 id="hero-title">114514Player <em>TV</em></h1>
+        <p class="tagline">用遥控器，<span>看最爱的 UP 主。</span></p>
+        <p class="lead">为 Android TV、Google TV 和安卓盒子打造的 B 站第三方客户端。弹幕跟随屏幕刷新率，自动调节同屏数量，还能智能避开人物。按住确定键临时倍速，打开侧边栏边看边翻评论。</p>
         <nav class="hero-actions" aria-label="项目链接">
           <a class="btn-primary" href="#download">下载电视版 APK ↓</a>
           <a class="btn-secondary" href="https://github.com/GwenMaxineStacy/114514Player">查看源码 ↗</a>
         </nav>
-        <p class="hero-links">
-          <a href="#highlights">项目亮点 ↓</a>
-          <span aria-hidden="true">/</span>
-          <a href="https://github.com/GwenMaxineStacy/114514Player/releases/latest">GitHub Releases ↗</a>
-        </p>
       </article>
       <figure class="tv-stage" id="showcase">
         <button class="screen" type="button" aria-label="全屏查看当前截图" aria-haspopup="dialog">
@@ -70,36 +65,38 @@
       </div>
       <div class="features">
         <article class="feature-item">
-          <h3>从追番到看直播</h3>
-          <p>追番、看直播、刷动态、查私信和管理收藏，都能在电视上完成。</p>
+          <img src="detail.jpg" loading="lazy" alt="视频旁展开的侧边栏">
+          <div>
+            <h3>边看视频，边翻评论</h3>
+            <p>按菜单键打开侧边栏，查看评论、简介和推荐视频。按返回键收起侧栏，继续全屏观看。</p>
+            <h3>把常看的内容放在手边</h3>
+            <p>从首页接着上次的进度看，也可以切到动态、追番、直播和收藏。根据沙发到电视的距离调节首页列数，还能切换简体中文和英文界面。</p>
+          </div>
         </article>
         <article class="feature-item">
-          <h3>一支遥控器完成所有操作</h3>
-          <p>方向键选片，确定键播放，菜单键调出当前选项，返回键收起。长按确定临时倍速，松开就恢复。</p>
-        </article>
-        <article class="feature-item">
-          <h3>为大屏设计的布局</h3>
-          <p>左侧切换栏目，描边标出焦点，右侧边看边翻评论和推荐。调节首页列数，让封面大小适合观看距离。</p>
-        </article>
-        <article class="feature-item">
-          <h3>一键续播，精准跳转</h3>
-          <p>从首页接着看。全屏时按上键选章节和精彩时刻，按下键预览画面。空降助手跳过的片段也能一键撤销。</p>
-        </article>
-        <article class="feature-item">
-          <h3>全面支持主流音视频格式</h3>
-          <p>自动优选 AVC、HEVC、AV1 和音轨。支持 4K、HDR、杜比视界、杜比全景声、Hi-Res 和音频直通，实际效果取决于片源和设备。</p>
+          <img src="seek.jpg" loading="lazy" alt="用进度条预览跳转位置">
+          <div>
+            <h3>按上键选章节</h3>
+            <p>在同一条时间线上找官方章节和空降助手标出的精彩时刻。左右选好位置，按确定直达。自动跳过片段后，提示出现时按返回就能撤销。</p>
+            <h3>按下键找画面</h3>
+            <p>左右移动进度条预览画面，按确定跳转，按返回取消。只想快点看完一段？按住确定键加速，松开恢复原速。</p>
+          </div>
         </article>
         <article class="feature-item">
           <h3>自适应弹幕</h3>
-          <p>弹幕跟随屏幕刷新率，目标最高 60 帧。根据性能调整屏蔽等级和同屏数量，智能防挡减少对人物的遮挡。</p>
+          <p>弹幕跟随屏幕刷新率，最高以 60 帧为目标。根据设备性能调整屏蔽等级和同屏数量。开启智能防挡后，支持的视频会减少弹幕对人物的遮挡。</p>
         </article>
         <article class="feature-item">
           <h3>双语字幕与 AI 配音</h3>
-          <p>同时显示两种语言的字幕，在 B 站 AI 配音与原声间切换。开启响度均衡，减小切换视频时的音量差。</p>
+          <p>在提供相应字幕和音轨的视频中，可以同时看两种语言的字幕，也能在原声和 B 站 AI 配音之间切换。</p>
         </article>
         <article class="feature-item">
-          <h3>应用内更新，支持回滚</h3>
-          <p>自动匹配系统架构并校验安装包签名。Android 9 及以上可回滚到兼容的历史版本，回滚时自动关闭更新。</p>
+          <h3>按设备能力选画质和音轨</h3>
+          <p>自动选择 AVC、HEVC 或 AV1。支持 4K、HDR、杜比视界、杜比全景声、Hi-Res 和音频直通，实际效果取决于片源和设备。开启响度均衡可减小视频间的音量差。</p>
+        </article>
+        <article class="feature-item">
+          <h3>应用内更新与回滚</h3>
+          <p>更新时自动匹配设备架构并校验安装包签名。遇到新版兼容问题，Android 9 及以上系统可以选择兼容的历史版本。回滚后自动更新会关闭。</p>
         </article>
       </div>
     </section>
@@ -142,7 +139,7 @@
     </section>
 
     <footer>
-      <a class="footer-home" href="../../">← Gwen Maxine Stacy</a>
+      <a class="footer-home" href="../../index.html">← Gwen Maxine Stacy</a>
       <small>AI 生成客厅场景 · 应用实机截图</small>
       <div class="footer-links">
         <a href="https://github.com/GwenMaxineStacy/114514Player/releases">历史版本与校验文件 ↗</a>
