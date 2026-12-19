@@ -1,0 +1,193 @@
+/* Shared dynamic mood watercolor layer for the portfolio and TV showcase. */
+@property --mood-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff8fbf;
+}
+@property --mood-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7de3ef;
+}
+@property --mood-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b79bff;
+}
+
+:root {
+  --mood-a: #ff8fbf;
+  --mood-b: #7de3ef;
+  --mood-c: #b79bff;
+  --mx: 0;
+  --my: 0;
+  transition: --mood-a 900ms ease, --mood-b 900ms ease, --mood-c 900ms ease;
+}
+
+:root[data-mood="playful"] {
+  --mood-a: #ff5fa8;
+  --mood-b: #ffd36e;
+  --mood-c: #65e6d3;
+}
+:root[data-mood="focus"] {
+  --mood-a: #6aa8ff;
+  --mood-b: #5de7f1;
+  --mood-c: #a98bff;
+}
+:root[data-mood="warm"] {
+  --mood-a: #ff9a76;
+  --mood-b: #ffcf9e;
+  --mood-c: #ff8fb8;
+}
+:root[data-mood="cinema"] {
+  --mood-a: #8d7bff;
+  --mood-b: #ff5ba6;
+  --mood-c: #4f7cff;
+}
+
+.mood-wash {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+  mix-blend-mode: multiply;
+}
+
+.mood-wash .wash {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  width: var(--size, 56vmax);
+  height: var(--size, 56vmax);
+  border-radius: 44% 56% 61% 39% / 46% 38% 62% 54%;
+  background: radial-gradient(closest-side at 44% 42%, var(--tone, var(--mood-a)), transparent 72%);
+  background: radial-gradient(
+    closest-side at 44% 42%,
+    var(--tone, var(--mood-a)) 0%,
+    color-mix(in oklab, var(--tone, var(--mood-a)) 62%, transparent) 50%,
+    transparent 74%
+  );
+  filter: blur(clamp(26px, 4.5vw, 74px)) saturate(1.1);
+  opacity: var(--alpha, 0.44);
+  translate: calc(var(--mx, 0) * var(--shift, 24px)) calc(var(--my, 0) * var(--shift, 24px));
+  animation: wash-drift-a var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+.wash-a {
+  --tone: var(--mood-a);
+  --x: -14vmax;
+  --y: -20vmax;
+  --size: 68vmax;
+  --shift: 36px;
+  --alpha: 0.46;
+  --dur: 21s;
+}
+
+.wash-b {
+  --tone: var(--mood-b);
+  --x: 54vw;
+  --y: -16vmax;
+  --size: 64vmax;
+  --shift: 42px;
+  --alpha: 0.42;
+  --dur: 25s;
+  --delay: -6s;
+  animation-name: wash-drift-b;
+}
+
+.wash-c {
+  --tone: var(--mood-c);
+  --x: 4vw;
+  --y: 42vh;
+  --size: 58vmax;
+  --shift: 28px;
+  --alpha: 0.38;
+  --dur: 28s;
+  --delay: -12s;
+  animation-name: wash-drift-c;
+}
+
+@keyframes wash-drift-a {
+  from {
+    transform: translate3d(-2%, -1%, 0) rotate(-4deg) scale(0.95);
+  }
+  to {
+    transform: translate3d(4%, 4%, 0) rotate(5deg) scale(1.08);
+  }
+}
+
+@keyframes wash-drift-b {
+  from {
+    transform: translate3d(3%, -2%, 0) rotate(5deg) scale(1.06);
+  }
+  to {
+    transform: translate3d(-4%, 3%, 0) rotate(-5deg) scale(0.94);
+  }
+}
+
+@keyframes wash-drift-c {
+  from {
+    transform: translate3d(-3%, 3%, 0) rotate(-3deg) scale(1.02);
+  }
+  to {
+    transform: translate3d(3%, -4%, 0) rotate(4deg) scale(0.9);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mood-a: #ff5fa8;
+    --mood-b: #32d7e8;
+    --mood-c: #8b6cff;
+  }
+  :root[data-mood="playful"] {
+    --mood-a: #ff4d9a;
+    --mood-b: #ffc857;
+    --mood-c: #38e0c8;
+  }
+  :root[data-mood="focus"] {
+    --mood-a: #5d9bff;
+    --mood-b: #32d7e8;
+    --mood-c: #9b7bff;
+  }
+  :root[data-mood="warm"] {
+    --mood-a: #ff7e5f;
+    --mood-b: #ffb86b;
+    --mood-c: #ff6aa8;
+  }
+  :root[data-mood="cinema"] {
+    --mood-a: #8d7bff;
+    --mood-b: #ff4d9a;
+    --mood-c: #4f7cff;
+  }
+  .mood-wash {
+    mix-blend-mode: screen;
+  }
+  .mood-wash .wash {
+    filter: blur(clamp(28px, 4.8vw, 80px)) saturate(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .mood-wash .wash {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}

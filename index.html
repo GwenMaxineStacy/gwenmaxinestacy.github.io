@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mood="calm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,16 +9,22 @@
   <title>Gwen Maxine Stacy · 开源项目</title>
   <meta name="description" content="GwenMaxineStacy 的开源项目。查看 114514Player 电视版实机界面、使用指南与正式版下载。">
   <link rel="icon" href="114514Player/tv/favicon.svg">
-  <link rel="stylesheet" href="portfolio.css?v=nightfade2">
+  <link rel="stylesheet" href="watercolor.css?v=emotion1">
+  <link rel="stylesheet" href="portfolio.css?v=emotion1">
 </head>
 <body>
+  <div class="mood-wash" aria-hidden="true">
+    <span class="wash wash-a"></span>
+    <span class="wash wash-b"></span>
+    <span class="wash wash-c"></span>
+  </div>
 
   <header>
-    <a class="brand" href="./" aria-label="Gwen Maxine Stacy 首页">GMS</a>
-    <a class="github" href="https://github.com/GwenMaxineStacy">GitHub <span>↗</span></a>
+    <a class="brand" href="./" aria-label="Gwen Maxine Stacy 首页" data-mood="warm">GMS</a>
+    <a class="github" href="https://github.com/GwenMaxineStacy" data-mood="focus">GitHub <span>↗</span></a>
   </header>
   <main>
-    <h1><span>Gwen</span> <em>Maxine</em> <span>Stacy</span></h1>
+    <h1 data-mood="playful"><span>Gwen</span> <em>Maxine</em> <span>Stacy</span></h1>
     <picture class="panel">
       <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="landing-night.webp?v=manhattan65">
       <source media="(prefers-color-scheme: dark) and (max-width: 1199px)" srcset="rooftop-night.webp?v=manhattan65">
@@ -29,12 +35,13 @@
     </picture>
     <section aria-labelledby="projects">
       <h2 id="projects">开源项目</h2>
-      <a class="project" href="114514Player/tv/index.html">
+      <a class="project" href="114514Player/tv/index.html" data-mood="focus">
         <img src="114514Player/tv/portrait.svg" width="50" height="50" alt="">
         <span><b>114514Player TV</b><small>B 站第三方电视客户端</small></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </section>
   </main>
+  <script src="watercolor.js?v=emotion1"></script>
 </body>
 </html>

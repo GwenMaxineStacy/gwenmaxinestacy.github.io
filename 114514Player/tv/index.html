@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-mood="calm">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,9 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=manhattan65">
+  <link rel="stylesheet" href="../../watercolor.css?v=emotion1">
+  <link rel="stylesheet" href="site.css?v=emotion1">
 </head>
 <body>
+<div class="mood-wash" aria-hidden="true">
+  <span class="wash wash-a"></span>
+  <span class="wash wash-b"></span>
+  <span class="wash wash-c"></span>
+</div>
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
@@ -37,24 +43,24 @@
 <main>
   <section class="hero-band" aria-labelledby="hero-title">
     <div class="hero-inner">
-      <article class="hero-copy">
+      <article class="hero-copy" data-mood="playful">
         <h1 id="hero-title">114514Player <em>TV</em></h1>
         <p class="tagline">用遥控器，<span>看最爱的 UP 主。</span></p>
         <p class="lead">为 Android TV、Google TV 和安卓盒子打造的 B 站第三方客户端。弹幕跟随屏幕刷新率，自动调节同屏数量，还能智能避开人物。按住确定键临时倍速，打开侧边栏边看边翻评论。</p>
         <nav class="hero-actions" aria-label="项目链接">
-          <a class="btn-primary" href="#download">下载电视版 APK ↓</a>
-          <a class="btn-secondary" href="https://github.com/GwenMaxineStacy/114514Player">查看源码 ↗</a>
+          <a class="btn-primary" href="#download" data-mood="warm">下载电视版 APK ↓</a>
+          <a class="btn-secondary" href="https://github.com/GwenMaxineStacy/114514Player" data-mood="focus">查看源码 ↗</a>
         </nav>
       </article>
-      <figure class="tv-stage" id="showcase">
+      <figure class="tv-stage" id="showcase" data-mood="focus">
         <button class="screen" type="button" aria-label="全屏查看当前截图" aria-haspopup="dialog">
           <img id="preview" src="home.jpg" alt="首页推荐" fetchpriority="high">
         </button>
 
         <figcaption class="views" role="group" aria-label="实机界面预览">
-          <button type="button" aria-pressed="true" data-image="home.jpg" data-index="01">首页推荐</button>
-          <button type="button" aria-pressed="false" data-image="menu.jpg" data-index="02">播放菜单</button>
-          <button type="button" aria-pressed="false" data-image="segments.jpg" data-index="03">章节时间线</button>
+          <button type="button" aria-pressed="true" data-image="home.jpg" data-index="01" data-mood="calm">首页推荐</button>
+          <button type="button" aria-pressed="false" data-image="menu.jpg" data-index="02" data-mood="playful">播放菜单</button>
+          <button type="button" aria-pressed="false" data-image="segments.jpg" data-index="03" data-mood="focus">章节时间线</button>
         </figcaption>
       </figure>
     </div>
@@ -66,7 +72,7 @@
         <h2 id="highlights-title">项目亮点</h2>
       </div>
       <div class="features">
-        <article class="feature-item">
+        <article class="feature-item" data-mood="warm">
           <img src="detail.jpg" loading="lazy" alt="视频旁展开的侧边栏">
           <div>
             <h3>边看视频，边翻评论</h3>
@@ -75,7 +81,7 @@
             <p>从首页接着上次的进度看，也可以切到动态、追番、直播和收藏。根据沙发到电视的距离调节首页列数，还能切换简体中文和英文界面。</p>
           </div>
         </article>
-        <article class="feature-item">
+        <article class="feature-item" data-mood="focus">
           <img src="segments.jpg" loading="lazy" alt="章节时间线中的开场动画和赞助片段">
           <div>
             <h3>按上键选章节</h3>
@@ -84,19 +90,19 @@
             <p>左右移动进度条预览画面，按确定跳转，按返回取消。只想快点看完一段？按住确定键加速，松开恢复原速。</p>
           </div>
         </article>
-        <article class="feature-item">
+        <article class="feature-item" data-mood="calm">
           <h3>自适应弹幕</h3>
           <p>弹幕跟随屏幕刷新率，最高以 60 帧为目标。根据设备性能调整屏蔽等级和同屏数量。开启智能防挡后，支持的视频会减少弹幕对人物的遮挡。</p>
         </article>
-        <article class="feature-item">
+        <article class="feature-item" data-mood="playful">
           <h3>双语字幕与 AI 配音</h3>
           <p>在提供相应字幕和音轨的视频中，可以同时看两种语言的字幕，也能在原声和 B 站 AI 配音之间切换。</p>
         </article>
-        <article class="feature-item">
+        <article class="feature-item" data-mood="focus">
           <h3>按设备能力选画质和音轨</h3>
           <p>自动选择 AVC、HEVC 或 AV1。支持 4K、HDR、杜比视界、杜比全景声、Hi-Res 和音频直通，实际效果取决于片源和设备。开启响度均衡可减小视频间的音量差。</p>
         </article>
-        <article class="feature-item">
+        <article class="feature-item" data-mood="warm">
           <h3>应用内更新与回滚</h3>
           <p>更新时自动匹配设备架构并校验安装包签名。遇到新版兼容问题，Android 9 及以上系统可以选择兼容的历史版本。回滚后自动更新会关闭。</p>
         </article>
@@ -104,16 +110,16 @@
     </section>
 
     <section id="download" aria-labelledby="download-title">
-      <div class="download-panel">
+      <div class="download-panel" data-mood="warm">
         <div class="download-head">
           <div>
             <h2 id="download-title">选择适合电视的安装包</h2>
           </div>
-          <span id="version" class="version-badge">正式版 1.0.5 · APK</span>
+          <span id="version" class="version-badge">正式版 1.0.6 · APK</span>
         </div>
 
         <div class="arch-grid">
-          <a id="arm64" class="arch-card arch-primary" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm64.apk">
+          <a id="arm64" class="arch-card arch-primary" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.6/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.6-arm64.apk" data-mood="playful">
             <div class="arch-top">
               <strong>ARM64</strong>
               <span class="arch-badge">推荐 · 64 位</span>
@@ -122,7 +128,7 @@
             <span class="arch-cta">下载 ARM64 APK ↓</span>
           </a>
 
-          <a id="arm32" class="arch-card" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.5/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.5-arm32.apk">
+          <a id="arm32" class="arch-card" href="https://github.com/GwenMaxineStacy/114514Player/releases/download/v1.0.6/io.github.gwenmaxinestacy.player114514.tv-114514-1.0.6-arm32.apk" data-mood="focus">
             <div class="arch-top">
               <strong>ARM32</strong>
               <span class="arch-badge">32 位兼容</span>
@@ -151,7 +157,7 @@
   </div>
 </main>
 
-<dialog id="viewer" aria-label="实机截图">
+<dialog id="viewer" aria-label="实机截图" data-mood="cinema">
   <img alt="">
   <p class="viewer-caption" id="viewer-caption" aria-live="polite"></p>
   <button type="button" aria-label="上一张" data-step="-1">‹</button>
@@ -159,6 +165,7 @@
   <button type="button" aria-label="关闭" data-close autofocus>×</button>
 </dialog>
 
+<script src="../../watercolor.js?v=emotion1"></script>
 <script>
 const preview = document.getElementById('preview');
 const buttons = Array.from(document.querySelectorAll('.views button'));
@@ -190,6 +197,9 @@ for (const [index, button] of buttons.entries()) {
     preview.src = nextSrc;
     preview.alt = button.textContent.trim();
     requestAnimationFrame(() => preview.classList.remove('is-switching'));
+    if (button.dataset.mood && window.WatercolorMood) {
+      window.WatercolorMood.setBaseMood(button.dataset.mood);
+    }
   });
 }
 
@@ -202,6 +212,7 @@ function syncImage() {
 document.querySelector('.screen').addEventListener('click', () => {
   syncImage();
   viewer.showModal();
+  window.WatercolorMood?.setBaseMood(viewer.dataset.mood);
 });
 
 function advance(step) {
@@ -229,6 +240,15 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     advance(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+
+viewer.addEventListener('close', () => {
+  if (!window.WatercolorMood) return;
+  window.WatercolorMood.resetMood();
+  const active = buttons[activeIndex()];
+  if (active && active.dataset.mood) {
+    window.WatercolorMood.setBaseMood(active.dataset.mood);
   }
 });
 
